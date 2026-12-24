@@ -5,7 +5,8 @@
 **Base Model:** `distilbert-base-uncased`  
 **Dataset:** `rotten_tomatoes` (`cornell-movie-review-data/rotten_tomatoes`) — **1,000 train rows / 300 test rows**  
 **LoRA Settings:** `r=8`, `lora_alpha=16`, `target_modules=['q_lin', 'v_lin']`  
-**Setup:** Runs on a free **Google Colab T4 GPU** (and verified locally on an `NVIDIA GeForce RTX 5050 Laptop GPU`)
+**Setup:** Runs on a free **Google Colab T4 GPU** (and verified locally on an `NVIDIA GeForce RTX 5050 Laptop GPU`)  
+**Video Demo:** [Watch on Google Drive](https://drive.google.com/file/d/12Y1Wr_Bl-eCBXAumGtirPX9YNhQKRVpc/view?usp=sharing)
 
 ---
 
@@ -107,7 +108,7 @@ In VS Code, select the **`.venv`** interpreter as your Jupyter kernel when openi
 - [x] Tests `'A heartwarming film with brilliant acting'` and `'A dull and lifeless mess'`
 - [x] Saves the adapter (`2.83 MB`) and compares against the full model (`255.43 MB` — **90.2× smaller**)
 - [x] Presentation slide: Full Fine-Tuning vs LoRA (**memory, time, storage**) + **QLoRA one-liner**
-- [ ] **Video Link:** `<add link after recording>`
+- [x] **Video Link:** [https://drive.google.com/file/d/12Y1Wr_Bl-eCBXAumGtirPX9YNhQKRVpc/view?usp=sharing](https://drive.google.com/file/d/12Y1Wr_Bl-eCBXAumGtirPX9YNhQKRVpc/view?usp=sharing)
 - [ ] **Project Link (GitHub / Notebook):** `<add link after pushing>`
 
 > **Dataset ID note:** Newer versions of `huggingface_hub` (≥2.x) + `datasets` (≥5.x) require a `namespace/name` repo ID, so this project uses the official canonical repo ID `"cornell-movie-review-data/rotten_tomatoes"`.
