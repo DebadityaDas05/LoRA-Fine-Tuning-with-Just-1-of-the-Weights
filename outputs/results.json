@@ -1,0 +1,113 @@
+{
+  "project": {
+    "id": "3.8",
+    "topic": "Fine-Tuning Concepts Part 2",
+    "author": "Debaditya Das",
+    "title": "LoRA: Fine-Tuning with Just 1% of the Weights",
+    "model": "distilbert-base-uncased",
+    "dataset": "cornell-movie-review-data/rotten_tomatoes",
+    "train_rows": 1000,
+    "test_rows": 300,
+    "epochs": 1,
+    "seed": 42,
+    "lora_config": {
+      "r": 8,
+      "lora_alpha": 16,
+      "target_modules": [
+        "q_lin",
+        "v_lin"
+      ],
+      "lora_dropout": 0.1,
+      "task_type": "SEQ_CLS"
+    },
+    "device": "NVIDIA GeForce RTX 5050 Laptop GPU"
+  },
+  "lora": {
+    "method": "LoRA (PEFT)",
+    "total_params": 67694596,
+    "trainable_params": 739586,
+    "trainable_pct": 1.09,
+    "lora_only_params": 147456,
+    "lora_only_pct": 0.22,
+    "classification_head_params": 592130,
+    "train_time_s": 23.78,
+    "peak_gpu_memory_mb": 566.5,
+    "train_loss": 0.5352,
+    "eval_loss": 0.4594,
+    "test_accuracy_pct": 79.33,
+    "saved_size_bytes": 2968585,
+    "saved_size_mb": 2.83,
+    "weights_file_mb": 2.82,
+    "saved_files": [
+      {
+        "name": "adapter_model.safetensors",
+        "size_kb": 2892.77
+      },
+      {
+        "name": "README.md",
+        "size_kb": 5.05
+      },
+      {
+        "name": "adapter_config.json",
+        "size_kb": 1.19
+      }
+    ],
+    "predictions": [
+      {
+        "text": "A heartwarming film with brilliant acting",
+        "predicted_label": "Positive",
+        "predicted_id": 1,
+        "confidence": 98.19,
+        "prob_negative": 1.81,
+        "prob_positive": 98.19
+      },
+      {
+        "text": "A dull and lifeless mess",
+        "predicted_label": "Negative",
+        "predicted_id": 0,
+        "confidence": 93.33,
+        "prob_negative": 93.33,
+        "prob_positive": 6.67
+      }
+    ]
+  },
+  "full_finetune": {
+    "method": "Full Fine-Tuning",
+    "total_params": 66955010,
+    "trainable_params": 66955010,
+    "trainable_pct": 100.0,
+    "train_time_s": 7.18,
+    "peak_gpu_memory_mb": 1142.96,
+    "train_loss": 0.679,
+    "eval_loss": 0.6464,
+    "test_accuracy_pct": 68.67,
+    "saved_size_bytes": 267833380,
+    "saved_size_mb": 255.43,
+    "weights_file_mb": 255.43,
+    "predictions": [
+      {
+        "text": "A heartwarming film with brilliant acting",
+        "predicted_label": "Positive",
+        "predicted_id": 1,
+        "confidence": 54.05,
+        "prob_negative": 45.95,
+        "prob_positive": 54.05
+      },
+      {
+        "text": "A dull and lifeless mess",
+        "predicted_label": "Negative",
+        "predicted_id": 0,
+        "confidence": 55.59,
+        "prob_negative": 55.59,
+        "prob_positive": 44.41
+      }
+    ]
+  },
+  "comparison": {
+    "size_ratio_x": 90.2,
+    "size_reduction_pct": 98.89,
+    "memory_reduction_pct": 50.44,
+    "time_reduction_pct": -231.2,
+    "accuracy_delta_pct_pts": 10.66
+  }
+}

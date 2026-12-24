@@ -1,0 +1,24 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Large model weights (regenerate by running lora_finetune.py or the notebook)
+outputs/full_model/
+outputs/checkpoints/
+
+# Keep small LoRA adapter, charts, metrics JSON, and slides tracked
+!outputs/lora_adapter/
+!outputs/comparison_chart.png
+!outputs/results.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+
+VIDEO_SCRIPT.md
